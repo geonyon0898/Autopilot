@@ -24,7 +24,23 @@ The two versions share a model name. Close one before opening the other. Use the
 
 ## Autopilot model and report
 
-[Simu_Autopilot_2020a.slx](models/Simu_Autopilot_2020a.slx) was saved in R2020a. Inspect its block diagram in Simulink. Running it requires the AAE4006 course support files. Its initialization callback adds `../parameters/` relative to MATLAB’s current folder and calls `aircraft_parameters`, `simulation_parameters`, `wind_parameters`, and `compute_autopilot_gains`. The blocks also call `autopilot`, `aircraft_dynamics`, `forces_moments`, and `plotmavstatevariables`.
+The autopilot model was saved in R2020a. The uploaded setup scripts are in [`parameters/`](parameters/), and the controller and aircraft dynamics are in [`matlab/`](matlab/). [Simu_Autopilot_2020a.slx](models/Simu_Autopilot_2020a.slx)
+
+The remaining course dependencies are:
+
+- `tools/Euler2Quaternion.m`, called by `aircraft_parameters.m`.
+- `compute_trim.m` and an editable `uavsim_trim.slx` or `uavsim_trim.mdl`, called by `compute_autopilot_gains.m`. Put them on the MATLAB path.
+- `forces_moments.m` and `plotmavstatevariables.m`, called by the Simulink blocks. Put them on the MATLAB path.
+
+Once those files are available, start from the repository root in MATLAB:
+
+```matlab
+addpath(fullfile(pwd, 'matlab'))
+cd('models')
+open_system('Simu_Autopilot_2020a')
+```
+
+Run from `models/` so the course scripts’ relative paths resolve to the repository’s `parameters/` and `tools/` directories. The original `.slxc` uploads contain generated caches. The trim step requires the editable model.
 
 The [lab report](docs/AAE4006-lab-report.pdf) shows the original Simulink results, including the trim condition and autopilot response plots. The public PDF omits the cover page with student details. The models retain their original diagrams with author metadata removed. Generated `.slxc` caches are excluded from version control.
 
