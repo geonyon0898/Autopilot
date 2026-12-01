@@ -24,15 +24,9 @@ The two versions share a model name. Close one before opening the other. Use the
 
 ## Autopilot model and report
 
-The autopilot model was saved in R2020a. The uploaded setup scripts are in [`parameters/`](parameters/), and the controller and aircraft dynamics are in [`matlab/`](matlab/). [Simu_Autopilot_2020a.slx](models/Simu_Autopilot_2020a.slx)
+The autopilot model was saved in R2020a. Use MATLAB and Simulink R2025b for the full workflow because the editable trim model was saved in that release. [Autopilot model](models/Simu_Autopilot_2020a.slx) · [Trim model](models/uavsim_trim.slx)
 
-The remaining course dependencies are:
-
-- `tools/Euler2Quaternion.m`, called by `aircraft_parameters.m`.
-- `compute_trim.m` and an editable `uavsim_trim.slx` or `uavsim_trim.mdl`, called by `compute_autopilot_gains.m`. Put them on the MATLAB path.
-- `forces_moments.m` and `plotmavstatevariables.m`, called by the Simulink blocks. Put them on the MATLAB path.
-
-Once those files are available, start from the repository root in MATLAB:
+Start from the repository root in MATLAB:
 
 ```matlab
 addpath(fullfile(pwd, 'matlab'))
@@ -40,7 +34,11 @@ cd('models')
 open_system('Simu_Autopilot_2020a')
 ```
 
-Run from `models/` so the course scripts’ relative paths resolve to the repository’s `parameters/` and `tools/` directories. The original `.slxc` uploads contain generated caches. The trim step requires the editable model.
+Select **Run** in Simulink. Keep `models/` as the current folder so the model can find the trim model and the course scripts’ `../parameters/` and `../tools/` paths resolve. Initialization computes the trim state and control inputs before calculating the autopilot gains.
+
+The controller, rigid-body dynamics, force and moment equations, trim helper, and state plotter are in `matlab/`. The initialization scripts are in `parameters/`, and the quaternion helper is in `tools/`. [MATLAB functions](matlab/) · [Parameters](parameters/) · [Tools](tools/)
+
+The MATLAB sources and model references have been checked statically. End-to-end execution in Simulink R2025b remains unverified.
 
 The [lab report](docs/AAE4006-lab-report.pdf) shows the original Simulink results, including the trim condition and autopilot response plots. The public PDF omits the cover page with student details. The models retain their original diagrams with author metadata removed. Generated `.slxc` caches are excluded from version control.
 
